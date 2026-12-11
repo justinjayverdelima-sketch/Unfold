@@ -57,10 +57,15 @@ Do not forward the authenticated CMS development server publicly.
 
 ## Deployment configuration
 
-Use repository root as the Vercel Root Directory, framework **Other**, build
-`npm run build`, output **dist**, and install `npm ci`. `vercel.json` is authoritative;
-the old source `_headers`/`_redirects` files are excluded and do not configure Vercel.
-No privileged environment variable belongs in Vercel for this static frontend.
+Netlify is the selected hosting provider. Use repository root, build
+`npm run build`, and publish **dist**. See [NETLIFY-SETUP.md](NETLIFY-SETUP.md)
+for exact dashboard settings and the pending production-hostname checklist.
+`netlify.toml` is authoritative; the old source `_headers`/`_redirects` files are
+excluded from output. The Netlify build is blocked by default until critical
+security gates pass and hosting activation is approved. Leave
+`UNFOLD_HOSTING_APPROVED` unset until then. No hosted site was activated.
+`vercel.json` remains historical configuration. No privileged environment
+variable belongs in Netlify for this static frontend.
 `config.js` contains only public URL/reference, publishable key and Turnstile site key.
 Server secrets remain exclusively in the authorized Supabase project.
 

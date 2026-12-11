@@ -392,3 +392,26 @@ Prior build, unit/security and hosted audit evidence is reused. Graphify refresh
 with no topology change. These test changes are included in a normal follow-up
 commit on main; the original initial-release commit remains intact. Public
 hosting and all previously documented live security gates remain pending.
+## Netlify configuration preparation - December 12, 2026
+
+Netlify replaces Vercel as the intended hosting provider; no hosted site was
+created, activated or deployed. netlify.toml builds with npm run build and publishes
+only the existing 34-file dist allowlist. The shared CSP/HSTS/security headers,
+non-asset no-store, one-hour revalidated asset caching and admin noindex policy are
+preserved. Real admin directories use Pretty URLs instead of unsafe slash-only
+redirect rules; no SPA catch-all exposes private paths. Internal files remain
+outside dist. vercel.json is retained as historical configuration.
+
+Netlify builds fail closed unless UNFOLD_HOSTING_APPROVED=true is explicitly set;
+leave it unset until the critical security gates pass and hosting is approved.
+NETLIFY-SETUP.md contains exact Free-plan dashboard settings, activation cautions,
+Supabase/Turnstile hostname preparation, eventual hosted checks and rollback.
+No real production hostname is known or guessed. No remote backend setting changed.
+
+The production build remains 34 files / 408,779 bytes. Seven local tests passed,
+including both source and production-server private-path denial; Netlify config
+and default hosting gate assertions passed. TOML parsed with Python's standard
+library. Previous 41 browser checks are reused because website source and output
+hashes are unchanged. Actual Netlify CDN headers/Pretty URLs/private-path behavior
+remain pending until approved hosted verification. Image decoding, valid CAPTCHA
+replay and interactive authentication/session gates remain unresolved.

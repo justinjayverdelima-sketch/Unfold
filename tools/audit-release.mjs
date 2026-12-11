@@ -18,7 +18,7 @@ const patterns=[
 ];
 const findings=[];let scanned=0;
 for(const file of files){
- if(!/\.(?:m?js|cjs|ts|jsonc?|html|css|md|txt|sql|log|ya?ml|map)$|(?:^|[/\\])\.env(?:\.[^/\\]+)?$/.test(file)||fs.statSync(file).size>3_000_000)continue;
+ if(!/\.(?:m?js|cjs|ts|jsonc?|toml|html|css|md|txt|sql|log|ya?ml|map)$|(?:^|[/\\])\.env(?:\.[^/\\]+)?$/.test(file)||fs.statSync(file).size>3_000_000)continue;
  const source=fs.readFileSync(file,'utf8');scanned++;
  for(const [type,pattern]of patterns){
   for(const match of source.matchAll(pattern)){
