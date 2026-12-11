@@ -19,6 +19,7 @@
     "@supabase/supabase-js": "2.120.0"
   },
   "devDependencies": {
+    "@imagemagick/magick-wasm": "0.0.47",
     "esbuild": "0.28.2"
   }
 }

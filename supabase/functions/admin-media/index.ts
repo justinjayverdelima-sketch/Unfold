@@ -1,5 +1,6 @@
 import {admin,cors,json,uuid,boundedBody} from '../_shared/core.ts';
-import {validWebp} from '../_shared/webp.ts';
+import {canonicalWebp,initializeMediaDecoder} from '../_shared/decode-webp.ts';
+await initializeMediaDecoder(await Deno.readFile(new URL('./x86/magick.wasm',import.meta.resolve('@imagemagick/magick-wasm'))));
 Deno.serve(async req=>{
  let headers:Record<string,string>={};
  try {
@@ -10,7 +11,8 @@ Deno.serve(async req=>{
    const bytesBody=await boundedBody(req,2200000);
    const body=await new Request(req.url,{method:'POST',headers:req.headers,body:bytesBody}).formData();const file=body.get('file');const kind=String(body.get('kind'));const id=String(body.get('entryId'));
    if(!uuid.test(id)||!['projects','memories','profile'].includes(kind)||!(file instanceof File)||file.type!=='image/webp'||file.size>2097152)return json({error:'Invalid image'},400,headers);
-   const bytes=new Uint8Array(await file.arrayBuffer());if(!validWebp(bytes))return json({error:'Invalid image'},400,headers);
+   let bytes:Uint8Array;
+   try{bytes=canonicalWebp(new Uint8Array(await file.arrayBuffer()));}catch{return json({error:'Invalid image'},400,headers);}
    const parent=await caller.from(kind).select('id,status').eq('id',id).single();
    if(parent.error||parent.data.status!=='draft')return json({error:'Save the entry as a draft before changing images.'},409,headers);
    const mediaId=crypto.randomUUID(),objectPath=mediaId+'.webp';

@@ -1,5 +1,62 @@
 # UNFOLD pre-deployment report
 
+## Current critical-blocker checkpoint — December 12, 2026
+
+**NOT READY FOR NETLIFY DEPLOYMENT.** This checkpoint supersedes older statements
+below about missing MCP authentication and unapplied image/CAPTCHA remediation.
+
+- Scoped `supabase-unfold`: `SELECT 1` returned 1; API URL confirmed exactly
+  `https://wyymhlrjmugyvgbxqbkd.supabase.co` before any remote changes.
+- Applied migration `20261211173928_contact_token_single_use`. A private RLS table
+  stores SHA-256 token digests only. A unique key atomically claims a successfully
+  verified CAPTCHA before message insertion. The RPC is service-only, rejects stale
+  challenges, and retains a claim if insertion fails. No raw tokens are stored.
+- Deployed `contact` version 5: existing rate limits, origin/hostname/action checks
+  retained; added atomic claim, bounded verification timeout and token length check.
+- Deployed `admin-media` version 5: pinned `@imagemagick/magick-wasm@0.0.47`
+  fully decodes bounded WebP input, strips metadata and re-encodes pixels before
+  Storage. Existing Auth/admin, draft-parent, private Storage and size checks remain.
+  The already-present package/lockfile changes were preserved; no client bundle changed.
+- Eight focused unit tests pass, including corrupt frames accepted by the old
+  structural check, maximum 2400x2400 canvas, concurrent/sequential verification
+  replay, backend failures and retained claims. Real local PostgreSQL contention:
+  one winner among eight simultaneous claims; client privileges and expiry denied.
+- Hosted rolled-back SQL assertions passed: first claim true, replay/expiry false;
+  RLS enabled and anon/authenticated RPC/table access denied. All six retrieved
+  deployed source instances match local files after newline normalization.
+- Four focused hosted HTTP checks passed: both functions boot (including WASM),
+  existing exact-origin preflight works, unauthenticated media mutation is denied,
+  and empty/overlong contact tokens are rejected. This does not prove authenticated
+  hosted pixel decoding or valid Cloudflare token acceptance/replay.
+- Security check coverage complete: no critical issues; only the previously
+  accepted Free-plan leaked-password warning remains at warning severity.
+- Two Netlify configuration/build-gate tests pass. Hosting approval remains unset;
+  no Netlify site activation, commit, push, credential change or content edit occurred.
+
+**Remaining critical live gates:** authenticated malformed/oversize upload plus
+valid-image success; real valid-CAPTCHA sequential/concurrent replay; disposable
+non-admin login; valid-CAPTCHA bad-password/throttle checks; real timed expiry,
+refresh rotation/reuse, captured-token replay and eight-hour session enforcement.
+Prior successful normal administrator login, authenticated uploads, publishing,
+contact delivery and inbox handling are accepted evidence and should not be repeated.
+Browser connector inventory returned “browser access host is unavailable”; no
+interactive session was accessed. These gates need browser access and suitable
+test sessions. Historical successful admin login, publication, portrait changes,
+contact/inbox and logout evidence is retained without repetition. Hosted reorder
+and actual production HTTPS/Auth/CORS/Turnstile/header checks also remain pending.
+
+Evidence: `.checks/critical-blockers-summary.json`, `.checks/contact-claims-db.json`,
+`.checks/security-blockers-http.json`; reproducible focused tests are
+`tests/contact-replay.test.mjs`, `tests/decode-webp.test.mjs`,
+`tests/contact-claims-db.mjs`, and `tests/security-blockers-http.mjs`.
+Concise manual procedure: [LIVE-SECURITY-VERIFICATION.md](LIVE-SECURITY-VERIFICATION.md).
+The earlier broad RLS, UI, publication, preview, dependency and performance
+verification results were reused. Only the named project was accessed.
+
+For a functional rollback, restore the previous reviewed Edge entrypoints first;
+the additive claim migration can remain inert. Do not delete user content or
+disable existing authorization. Reopening hosting requires the remaining gates.
+
 ## Initial private GitHub release - December 12, 2026
 
 The owner authorized a private source release to

@@ -1,5 +1,20 @@
 # UNFOLD backend verification — updated December 12, 2026
 
+## Latest critical-blocker remediation — December 12, 2026
+
+Scoped `SELECT 1` and exact project URL verification succeeded again. Applied
+`20261211173928_contact_token_single_use`; `contact` and `admin-media` are ACTIVE
+at version 5 with atomic CAPTCHA claims and trusted WebP decode/re-encode.
+Focused unit, real local database contention, hosted rolled-back SQL, deployed
+source comparison and hosted boot/denial checks passed. Earlier broad verification
+results were reused. No website deployment or user-content edit occurred.
+
+**NOT READY FOR DEPLOYMENT:** real authenticated uploads, valid CAPTCHA replay and
+Auth/session tests remain open. Browser access host is unavailable in this session.
+See the current checkpoint at the top of [PRE-DEPLOYMENT-REPORT.md](../PRE-DEPLOYMENT-REPORT.md)
+for evidence, exact remaining gates and limitations. Older version-4/no-remediation
+statements below are historical and superseded by this checkpoint.
+
 ## Initial private GitHub release - December 12, 2026
 
 The owner authorized a private source release to
