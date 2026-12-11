@@ -319,3 +319,15 @@ the reviewed prior revision after approval. Keep compatible database migrations
 and content intact; do not drop tables, reset Supabase or restore over user records.
 Any database rollback or destructive cleanup needs a separately reviewed plan and
 approval. Revert exact origin/redirect settings only when reverting the actual host.
+
+### Final stable snapshot - December 12, 2026
+
+After the user paused other editors, the remaining test-only changes were reviewed:
+48 paced drag reversals, repeated native hovers across all eight folders, and
+removal of temporary diagnostic logs. The isolated production suite passed all 41
+checks with no runtime exceptions. The source/output allowlist and hash check also
+passed. Website source and backend policies were unchanged in this final pass.
+Prior build, unit/security and hosted audit evidence is reused. Graphify refreshed
+with no topology change. These test changes are included in a normal follow-up
+commit on main; the original initial-release commit remains intact. Public
+hosting and all previously documented live security gates remain pending.

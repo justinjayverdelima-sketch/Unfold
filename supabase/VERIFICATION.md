@@ -380,3 +380,15 @@ The local sanitized secret-pattern scan and npm advisory check found no matches
 or known vulnerabilities respectively. No credentials were printed, rotated or
 copied into production output. HTTPS/real-domain Auth, CORS, Turnstile and Vercel
 headers still require explicit configuration and approved hosted verification.
+
+### Final stable snapshot - December 12, 2026
+
+After the user paused other editors, the remaining test-only changes were reviewed:
+48 paced drag reversals, repeated native hovers across all eight folders, and
+removal of temporary diagnostic logs. The isolated production suite passed all 41
+checks with no runtime exceptions. The source/output allowlist and hash check also
+passed. Website source and backend policies were unchanged in this final pass.
+Prior build, unit/security and hosted audit evidence is reused. Graphify refreshed
+with no topology change. These test changes are included in a normal follow-up
+commit on main; the original initial-release commit remains intact. Public
+hosting and all previously documented live security gates remain pending.

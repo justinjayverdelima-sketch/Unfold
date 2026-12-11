@@ -49,7 +49,6 @@ try{
    for(const dx of [20,50,80])await send('Input.dispatchMouseEvent',{type:'mouseMoved',buttons:1,x:drag.x+dx,y:drag.y});
    await send('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,x:drag.x+80,y:drag.y});
    const pointerResult=await evaluate(`({yaw,down,dragging:stage.classList.contains('dragging'),route})`);
-   console.log('POINTER_DRAG_STATE',JSON.stringify({startYaw:drag.yaw,...pointerResult}));
    check(Math.abs(pointerResult.yaw-drag.yaw)>.2&&!pointerResult.down&&!pointerResult.dragging&&pointerResult.route==='home','production pointer drag rotates globe and releases without navigation');
    const hover=await evaluate(`(()=>{vx=vy=0;lastInteraction=performance.now();const e=orbitCards[depthOrder[depthOrder.length-1]],r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,index:[...orbitCards].indexOf(e)};})()`);
    await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:hover.x,y:hover.y});await pause(700);
@@ -62,10 +61,10 @@ try{
    await send('Input.dispatchMouseEvent',{type:'mouseMoved',...cardPoint});
    await send('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,...cardPoint});
    await evaluate("window.__globeFrames=[];window.__globeFrameStart=performance.now();(function sample(t){window.__globeFrames.push(t);if(t-window.__globeFrameStart<1800)requestAnimationFrame(sample)})(performance.now())");
-   for(let i=1;i<=30;i++){
-    const point={x:cardPoint.x+i*5,y:cardPoint.y+(i%2?1:-1)*i*1.5};
+   for(let i=1;i<=48;i++){
+    const point={x:cardPoint.x+(i%2?1:-1)*i*4,y:cardPoint.y+(i%3-1)*3};
     await send('Input.dispatchMouseEvent',{type:'mouseMoved',button:'left',buttons:1,...point});
-    if(i===9||i===20)await pause(15);
+    await pause(15);
    }
    const duringDrag=await evaluate("({down,dragged,yaw,vx,stageDragging:stage.classList.contains('dragging')})");
    check(duringDrag.down&&duringDrag.dragged&&duringDrag.stageDragging&&duringDrag.yaw!==0.32,'globe follows captured drag with rapid reversals');
@@ -74,10 +73,13 @@ try{
    await pause(350);
    check(await evaluate("location.hash==='#home'"),'drag release suppresses accidental folder navigation');
    check(Math.abs(await evaluate("yaw")-yawAtRelease)>.001,'globe retains momentum after pointer release');
-   const hoverPoint=await evaluate("(()=>{const r=document.querySelector('.orbit-card').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()");
-   await send('Input.dispatchMouseEvent',{type:'mouseMoved',...hoverPoint});
-   await pause(80);
-   check(await evaluate('hoveredCard'),'folder hover state is tracked');
+   await evaluate("vx=vy=0;lastInteraction=performance.now()");
+   for(let i=0;i<8;i++){
+    const hoverPoint=await evaluate(`(()=>{const r=orbitCards[${i}].getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);
+    await send('Input.dispatchMouseEvent',{type:'mouseMoved',...hoverPoint});
+    await pause(25);
+   }
+   check(await evaluate('hoveredCard'),'repeated folder hovers remain interruptible');
    await evaluate("vx=vy=0;lastInteraction=performance.now()-2000;globeDirty=true");
    const yawAtHover=await evaluate("yaw");await pause(180);
    check(Math.abs(await evaluate("yaw")-yawAtHover)<.0001,'folder hover pauses automatic globe rotation');
@@ -100,7 +102,6 @@ try{
    await evaluate("vx=.02;vy=.01;lastInteraction=performance.now()-2000;globeDirty=true");
    await pause(150);
    const reducedState=await evaluate(`({beforeReduced:${beforeReduced},yaw,vx,vy,down,route,preference:reduced.matches})`);
-   console.log('REDUCED_MOTION_STATE',JSON.stringify(reducedState));
    check(Math.abs(reducedState.yaw-reducedState.beforeReduced)<.0001&&reducedState.vx===0&&reducedState.vy===0&&reducedState.preference,'reduced-motion disables globe momentum and auto-rotation');
    await send('Emulation.setEmulatedMedia',{features:[]});
    const frameProfile=await evaluate("(()=>{const a=window.__globeFrames.slice(1).map((t,i)=>t-window.__globeFrames[i]).sort((x,y)=>x-y);return {frames:a.length,medianMs:a[Math.floor(a.length*.5)],p95Ms:a[Math.floor(a.length*.95)],maxMs:a[a.length-1]};})()");
