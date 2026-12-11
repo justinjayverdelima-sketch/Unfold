@@ -1,0 +1,69 @@
+# Initial UNFOLD GitHub release
+
+Date: December 12, 2026 (Asia/Manila).
+
+Repository: https://github.com/justinjayverdelima-sketch/Unfold
+Visibility: private. Primary branch: `main`.
+Requested commit message: `feat: initial UNFOLD release`.
+
+GitHub CLI verified account `justinjayverdelima-sketch` (personal User account,
+ID 367308399). The older GitHub connector was not used for release operations.
+Repository-only Git author uses this account's GitHub noreply email.
+The exact commit is available through `git rev-parse HEAD`; push confirmation
+requires the local HEAD and GitHub `refs/heads/main` to match.
+
+## Verification
+
+- Production build passed: 34 allowlisted files, 408,782 output bytes.
+- Four unit/security/output/server tests passed.
+- Thirty-two isolated production browser checks passed, including native pointer
+  dragging and hover, all eight folder destinations, 360-sample globe rotations,
+  no clipping/overlap at 1440/768/390/320 CSS pixels, font loading and CSP.
+- No unexpected JavaScript exceptions. Sampled production requestAnimationFrame
+  median 16.7 ms, p95 16.8 ms; local headless measurements do not prove device FPS.
+- Credential-pattern scan: 131 source/output/evidence text files, zero findings.
+- Separate scan of all 89 staged files: zero credential or forbidden-path findings.
+- Existing hosted RLS, private Storage, publication and profile verification is
+  reused from PRE-DEPLOYMENT-REPORT.md and supabase/VERIFICATION.md.
+
+Recent script/style motion fixes are preserved: pointer capture/release, drag-click
+suppression, bounded momentum, hover suspension of auto-rotation, cached geometry,
+depth ordering and folder separation. Copilot's confirmed removal of seven unused
+illustrations and browser cleanup helper remain included. With no earlier Git
+history, changes cannot be independently attributed to Copilot versus OpenCode.
+The unused local codec experiment and its temporary archive were removed; no
+untested image-decoder dependency is included. Existing user-created content,
+website design and backend integration remain unchanged.
+
+Generated dist, testing screenshots, disposable browser profiles, caches, preview
+copies, Graphify output, editor/agent runtime settings and real .env/key files
+are excluded from Git. Sanitized local evidence remains under ignored .checks/;
+existing sharing previews are preserved because they may still be in use.
+Only the public website allowlist enters dist; internal files remain excluded.
+
+## Deployment blockers
+
+This private source release is **not approval for public hosting**.
+No Vercel deployment was attempted in this release; phone verification is blocked.
+The existing reports' unresolved gates remain:
+
+1. Trusted server-side image decoding and authenticated malicious-upload tests.
+2. Atomic contact CAPTCHA replay protection and real valid-token replay tests.
+3. Interactive disposable non-admin login, valid-CAPTCHA authentication/throttling,
+   timed expiry and refresh-token rotation/replay tests.
+4. Eventual exact HTTPS hostname configuration for Supabase Site URL/redirects,
+   Edge ALLOWED_ORIGINS and Turnstile hostnames; deployed security-header checks.
+
+The latest attempted scoped Supabase MCP identity call returned
+`MCP authentication required. Reconnect to continue using this server.`
+No remote backend changes, subscription upgrades or other project access occurred.
+The accepted Free-plan leaked-password-protection limitation remains documented;
+no additional security control was disabled or waiver introduced.
+
+## Rollback
+
+No hosted website or database release occurred, so no remote runtime rollback is
+needed. For future Git changes use reviewed revert commits; do not force-push,
+rewrite initial history or reset user content. Retain deployment protection until
+all critical live checks pass. Never publish an unverified build to work around
+Vercel phone verification.

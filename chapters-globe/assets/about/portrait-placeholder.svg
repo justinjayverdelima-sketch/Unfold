@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="600" viewBox="0 0 480 600">
+ <rect width="480" height="600" fill="#e5e8dd"/>
+ <path d="M36 43L446 39 442 558 40 562Z" fill="#f8f4ea" stroke="#9da391" stroke-width="1.2"/>
+ <path d="M52 62L429 59M54 541L425 538" fill="none" stroke="#a3aa98" stroke-width=".8"/>
+ <g fill="#5e6557" text-anchor="middle" font-family="Georgia,serif" font-size="42"><text x="240" y="258">Add your</text><text x="240" y="310">portrait.</text></g>
+ <text x="240" y="365" fill="#63695d" text-anchor="middle" font-family="Arial,sans-serif" font-size="14">Personal photo placeholder</text>
+</svg>

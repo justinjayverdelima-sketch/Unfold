@@ -1,0 +1,13 @@
+.published-project{margin:24px 0;padding-top:20px;border-top:1px solid #33291c22}
+.detail-copy .published-project h3,.published-bio h3{font:400 28px/1.2 var(--heading-font);text-transform:none;letter-spacing:-.02em}
+.published-image{display:block;max-width:100%;height:auto;border-radius:10px;margin:14px auto}
+.published-project p,.published-bio p{white-space:pre-line;overflow-wrap:anywhere}
+.support-date{font-size:12px;color:var(--mute)}
+.published-contact{margin:24px auto;max-width:560px}.published-contact>a{display:block;margin:12px 0;text-decoration:underline;text-underline-offset:4px}
+.public-contact-form{max-width:440px;margin:30px auto 0;text-align:left}
+.public-contact-form label{display:block;font-size:14px;margin:16px 0 6px}
+.public-contact-form input,.public-contact-form textarea{display:block;width:100%;font:inherit;color:var(--ink);background:var(--white);border:1px solid #998d79;border-radius:6px;padding:12px;margin-top:8px}
+.public-contact-form textarea{min-height:130px;resize:vertical;line-height:1.6}
+.public-contact-form button{background:var(--ink);color:var(--white);padding:12px 22px;border:0;border-radius:24px;min-height:44px;margin-top:20px}
+.public-contact-form button:disabled{opacity:.5;cursor:default}.public-contact-form .contact-honeypot{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+.contact-form-status{font-size:14px;min-height:24px;line-height:1.6}

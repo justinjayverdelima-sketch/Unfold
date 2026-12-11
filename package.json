@@ -1,0 +1,24 @@
+{
+  "name": "unfold-private-cms",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:client": "esbuild tools/supabase-client.js --bundle --format=esm --platform=browser --minify --outfile=chapters-globe/assets/vendor/supabase.js",
+    "serve": "node tools/serve.mjs",
+    "preview": "node tools/preview.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:policies": "node tools/test-policies.mjs",
+    "test:ui": "node tests/cms-browser.mjs",
+    "build": "node tools/build.mjs",
+    "serve:production": "node tools/serve.mjs --production",
+    "audit:release": "node tools/audit-release.mjs",
+    "pretest": "node tools/build.mjs",
+    "test:production": "node tests/performance-browser.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

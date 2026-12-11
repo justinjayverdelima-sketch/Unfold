@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="470" viewBox="0 0 740 470" fill="none">
+  <title>UNFOLD — unfolding pages</title>
+  <defs>
+    <pattern id="unfold-pencil" width="26" height="29" patternUnits="userSpaceOnUse">
+      <path d="M-5 22 19 3M4 33 29 12M19 33 31 24" stroke="#514953" stroke-width="1.8" stroke-linecap="round" opacity=".16"/>
+    </pattern>
+  </defs>
+  <g stroke="#49434b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <g class="unfold-page unfold-left">
+      <path class="unfold-outline" pathLength="1" d="M280 428C253 344 134 311 28 388L104 139C174 91 274 101 338 160C307 232 290 339 280 428Z" fill="#cec5d9"/>
+      <path d="M280 428C253 344 134 311 28 388L104 139C174 91 274 101 338 160C307 232 290 339 280 428Z" fill="url(#unfold-pencil)" stroke="none"/>
+      <path class="unfold-pencil-line" d="M34 384C131 315 249 340 278 419M108 143C176 96 270 105 331 159" stroke-width="1.7" opacity=".5"/>
+    </g>
+    <g class="unfold-page unfold-center">
+      <path class="unfold-outline" pathLength="1" d="M280 428C293 241 364 43 572 20L550 126C423 130 327 237 280 428Z" fill="#968c9f"/>
+      <path d="M280 428C293 241 364 43 572 20L550 126C423 130 327 237 280 428Z" fill="url(#unfold-pencil)" stroke="none"/>
+      <path class="unfold-pencil-line" d="M286 406C307 239 373 58 564 27M549 119C426 125 335 226 295 370" stroke-width="1.8" opacity=".55"/>
+    </g>
+    <g class="unfold-page unfold-right">
+      <path class="unfold-outline" pathLength="1" d="M280 428C341 241 471 115 702 151L600 382C476 330 362 337 280 428Z" fill="#e0d7ee"/>
+      <path d="M280 428C341 241 471 115 702 151L600 382C476 330 362 337 280 428Z" fill="url(#unfold-pencil)" stroke="none"/>
+      <path class="unfold-pencil-line" d="M288 418C368 337 478 335 595 376M305 371C376 224 495 125 694 155" stroke-width="1.7" opacity=".48"/>
+    </g>
+  </g>
+</svg>

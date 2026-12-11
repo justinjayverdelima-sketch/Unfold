@@ -1,0 +1,30 @@
+.about-view{overflow:hidden}
+.about-sheet{max-width:1180px;margin:auto;padding:clamp(32px,5vw,72px) clamp(24px,5vw,64px) 48px}
+.about-header{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:clamp(40px,6vw,76px)}
+.about-header h1{font:400 clamp(42px,5.7vw,78px)/1.08 var(--heading-font);letter-spacing:-.035em;margin:0;max-width:700px;text-wrap:balance}
+.about-header h1:focus{outline:none}
+.about-period{color:#8b74bd}.about-back{flex-shrink:0;font-size:13px;line-height:1.6;padding:12px 0;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#a69a85;transition:text-decoration-color .2s}
+.about-back:hover{text-decoration-color:var(--ink)}
+.about-composition{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,7vw,94px);align-items:start}
+.about-portrait{position:relative;margin:12px 0 0;padding:14px 14px 25px;background:var(--white);box-shadow:0 12px 28px #33291c16;transform:rotate(-3deg);transform-origin:20% 50%}
+.about-portrait:before,.about-portrait:after{content:"";position:absolute;width:92px;height:27px;background:#c8d3bdc9;z-index:2;pointer-events:none}
+.about-portrait:before{top:-12px;left:18px;transform:rotate(-12deg)}.about-portrait:after{bottom:8px;right:-16px;transform:rotate(-30deg);width:70px;opacity:.75}
+.about-photo{position:relative;perspective:1100px}.about-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#e7e2d8;border-radius:2px}
+.about-portrait figcaption{font-size:12px;color:var(--mute);line-height:1.6;margin:14px 0 0;text-align:center;letter-spacing:.03em}
+.about-story{min-width:0}.about-story h2{font:400 clamp(34px,4vw,50px)/1.14 var(--heading-font);letter-spacing:-.025em;margin:0 0 20px;text-wrap:balance;overflow-wrap:anywhere}
+.about-story p{font-size:15px;line-height:1.85;max-width:65ch;margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.about-story .about-introduction{font-size:17px;line-height:1.85;margin-bottom:38px}
+.about-note{margin-top:28px;padding-top:22px;border-top:1px solid #33291c26}
+.about-note h3{font:400 27px/1.25 var(--heading-font);letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.about-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}.about-closing{margin-top:36px}.about-closing svg{display:block;color:#8c79af;margin-bottom:18px}.about-closing p{font:400 23px/1.6 var(--heading-font);letter-spacing:-.015em}
+.about-folder-cover{display:none;position:absolute;inset:0;background:#c7d3bc;clip-path:polygon(0 0,38% 0,44% 7%,100% 7%,100% 100%,0 100%);transform-origin:0 50%;pointer-events:none;backface-visibility:hidden}
+.about-view.enter{animation:none}.about-view.enter .about-folder-cover{display:block;animation:about-folder-open .9s var(--ease) both}.about-view.enter .about-portrait{animation:about-portrait-in .85s var(--ease) both}.about-view.enter .about-story{animation:about-story-in .75s var(--ease) .12s both}
+.home.about-return .folder-front{transform-origin:50% 100%;animation:about-folder-return .55s var(--ease) both}
+@keyframes about-folder-open{0%{transform:rotateY(0);opacity:1}75%{opacity:.85}100%{transform:rotateY(-110deg);opacity:0}}
+@keyframes about-portrait-in{from{transform:perspective(1100px) rotateY(-12deg) rotate(-5deg);opacity:.75}to{transform:rotate(-3deg);opacity:1}}
+@keyframes about-story-in{from{transform:translateX(18px);opacity:.65}to{transform:none;opacity:1}}
+@keyframes about-folder-return{from{transform:perspective(600px) rotateX(-22deg)}to{transform:none}}
+@media(min-width:1000px){.about-portrait{position:sticky;top:40px}}
+@media(max-width:760px){.about-header{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:38px}.about-composition{grid-template-columns:1fr;gap:44px}.about-portrait{width:min(76%,350px);justify-self:center}.about-story{max-width:600px;width:100%;margin:auto}.about-story .about-introduction{font-size:16px}.about-sheet{padding-top:32px}.about-story h2{font-size:38px}}
+@media(max-width:400px){.about-pair{grid-template-columns:1fr;gap:0}.about-header h1{font-size:40px}.about-portrait{width:84%}.about-note h3{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.about-view.enter .about-folder-cover{display:none}.about-view.enter .about-portrait,.about-view.enter .about-story,.home.about-return .folder-front{animation:none}.about-back{transition:none}}

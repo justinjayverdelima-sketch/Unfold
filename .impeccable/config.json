@@ -1,0 +1,125 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "chapters-globe/style.css"
+        ],
+        "createdAt": "2026-12-09T08:21:28.865Z",
+        "reason": "The user requested preservation of the established site typography during a branding-only update; the UNFOLD editorial wordmark uses Georgia."
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "chapters-globe/index.html"
+        ],
+        "createdAt": "2026-12-09T08:21:28.971Z",
+        "reason": "Existing body font retained under the user branding-only scope; the official UNFOLD wordmark uses editorial Georgia."
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "chapters-globe/index.html"
+        ],
+        "createdAt": "2026-12-09T08:21:52.172Z",
+        "reason": "The reported glow is existing chrome robot eye illumination; user explicitly requested preserving the robot figure and interactions. This detector rule has no extractable per-color ignore value."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "chapters-globe/index.html"
+        ],
+        "createdAt": "2026-12-09T08:21:52.292Z",
+        "reason": "User explicitly requested retaining the established cream background during the branding-only UNFOLD rebrand."
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "chapters-globe/index.html"
+        ],
+        "createdAt": "2026-12-09T08:21:52.403Z",
+        "reason": "User explicitly requested preserving the cursor-responsive background grid."
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "chapters-globe/style.css"
+        ],
+        "createdAt": "2026-12-09T08:21:52.505Z",
+        "reason": "User explicitly requested preserving the cursor-responsive background grid."
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "chapters-globe/index.html"
+        ],
+        "createdAt": "2026-12-09T08:21:52.609Z",
+        "reason": "Existing ruled paper is part of the folder artwork the user requested preserving, not new surface decoration."
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "chapters-globe/admin/admin.css"
+        ],
+        "createdAt": "2026-12-10T07:19:43.732Z",
+        "reason": "The user requested clean existing supporting typography; Arial body text is intentionally paired with Bodoni Moda headings."
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "chapters-globe/admin/index.html"
+        ],
+        "createdAt": "2026-12-10T07:19:43.861Z",
+        "reason": "The user requested the existing supporting font for body/UI text and Bodoni Moda headings."
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "chapters-globe/admin/login/index.html"
+        ],
+        "createdAt": "2026-12-10T07:19:43.977Z",
+        "reason": "The user requested the existing supporting font for body/UI text and Bodoni Moda headings."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "chapters-globe/admin/index.html"
+        ],
+        "createdAt": "2026-12-10T07:19:44.097Z",
+        "reason": "The user explicitly requested matching UNFOLD warm cream surfaces."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "chapters-globe/admin/login/index.html"
+        ],
+        "createdAt": "2026-12-10T07:19:44.210Z",
+        "reason": "The user explicitly requested the existing warm cream background on the private login page."
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "chapters-globe/private-access.css"
+        ],
+        "createdAt": "2026-12-10T07:39:25.991Z",
+        "reason": "The user requested preserving the existing UNFOLD design. Arial matches its supporting form and body typography; the modal heading uses Bodoni Moda, verified in the rendered browser."
+      }
+    ]
+  }
+}
