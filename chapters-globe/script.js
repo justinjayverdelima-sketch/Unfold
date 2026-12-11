@@ -72,7 +72,8 @@ function separateFolders(points,w,h,dt){
  return positions;
 }
 function orbitFrame(dt,now){const w=globeW,h=globeH;if(!w||!h)return;const dpr=globeDpr,motion=reduced.matches?0:Math.min(2.5,dt/16.67);
-if(!down){yaw+=vx*motion;pitch+=vy*motion;const friction=Math.pow(.94,motion);vx*=friction;vy*=friction;if(Math.abs(vx)<.00001)vx=0;if(Math.abs(vy)<.00001)vy=0;if(!reduced.matches&&now-lastInteraction>=1500&&!hoveredCard&&!stage.contains(document.activeElement))yaw+=.002*motion;}else if(reduced.matches)vx=vy=0;
+if(reduced.matches)vx=vy=0;
+if(!down){yaw+=vx*motion;pitch+=vy*motion;const friction=Math.pow(.94,motion);vx*=friction;vy*=friction;if(Math.abs(vx)<.00001)vx=0;if(Math.abs(vy)<.00001)vy=0;if(!reduced.matches&&now-lastInteraction>=1500&&!hoveredCard&&!stage.contains(document.activeElement))yaw+=.002*motion;}
 const mobile=w<520,rx=Math.min(w*(mobile?.31:.38),h*.57,340),ry=Math.min(h*.35,rx*(mobile?1.32:.84),205);projection.cy=Math.cos(yaw);projection.sy=Math.sin(yaw);projection.cp=Math.cos(pitch);projection.sp=Math.sin(pitch);projection.rx=rx;projection.ry=ry;
 ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.lineWidth=.8;let frontCount=0,backCount=0;
 for(const curve of globeCurves){let previous=project(curve[0][0],curve[0][1],curve[0][2],projectedA),current=projectedB;for(let k=1;k<curve.length;k++){const point=curve[k];project(point[0],point[1],point[2],current);const front=(previous[2]+current[2])*.5>0,segments=front?frontSegments:backSegments,index=(front?frontCount++:backCount++)*4;segments[index]=w/2+previous[0];segments[index+1]=h/2+previous[1];segments[index+2]=w/2+current[0];segments[index+3]=h/2+current[1];const swap=previous;previous=current;current=swap;}}

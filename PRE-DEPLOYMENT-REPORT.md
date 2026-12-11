@@ -5,7 +5,7 @@
 The owner authorized a private source release to
 https://github.com/justinjayverdelima-sketch/Unfold on main. GitHub CLI verified
 that personal account. See RELEASE-REPORT.md for current release checks and
-rollback instructions. The build and four local tests passed; 32 fresh isolated
+rollback instructions. The build and four local tests passed; 41 fresh isolated
 production browser checks passed, including native drag/hover and all eight
 folders at desktop/mobile widths. Source and production credential scans are clean;
 Git index contents are checked separately before commit. Temporary codec downloads

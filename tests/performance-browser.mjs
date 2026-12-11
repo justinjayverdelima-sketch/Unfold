@@ -48,7 +48,9 @@ try{
    await send('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',buttons:1,clickCount:1,x:drag.x,y:drag.y});
    for(const dx of [20,50,80])await send('Input.dispatchMouseEvent',{type:'mouseMoved',buttons:1,x:drag.x+dx,y:drag.y});
    await send('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,x:drag.x+80,y:drag.y});
-   check(await evaluate(`Math.abs(yaw-${drag.yaw})>.2&&!down&&!stage.classList.contains('dragging')&&route==='home'`),'production pointer drag rotates globe and releases without navigation');
+   const pointerResult=await evaluate(`({yaw,down,dragging:stage.classList.contains('dragging'),route})`);
+   console.log('POINTER_DRAG_STATE',JSON.stringify({startYaw:drag.yaw,...pointerResult}));
+   check(Math.abs(pointerResult.yaw-drag.yaw)>.2&&!pointerResult.down&&!pointerResult.dragging&&pointerResult.route==='home','production pointer drag rotates globe and releases without navigation');
    const hover=await evaluate(`(()=>{vx=vy=0;lastInteraction=performance.now();const e=orbitCards[depthOrder[depthOrder.length-1]],r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,index:[...orbitCards].indexOf(e)};})()`);
    await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:hover.x,y:hover.y});await pause(700);
    check(await evaluate(`orbitCards[${hover.index}].matches(':hover')&&getComputedStyle(orbitCards[${hover.index}].querySelector('.folder-art')).transform!=='none'`),'production folder hover animation responds to native pointer');
@@ -82,7 +84,7 @@ try{
    const outside=await evaluate("(()=>{const r=stage.getBoundingClientRect();return {x:r.right+25,y:r.bottom+25};})()");
    await send('Input.dispatchMouseEvent',{type:'mouseMoved',...outside});
    await pause(50);
-   await evaluate("lastInteraction=performance.now()-2000;globeDirty=true");
+   await evaluate("if(document.activeElement)document.activeElement.blur();lastInteraction=performance.now()-2000;globeDirty=true");
    const yawBeforeResume=await evaluate("yaw");await pause(220);
    check(Math.abs(await evaluate("yaw")-yawBeforeResume)>.005,'automatic globe rotation resumes after interaction');
    const stagePoint=await evaluate("(()=>{const r=stage.getBoundingClientRect();return {x:r.left+r.width*.25,y:r.top+r.height*.25};})()");
@@ -97,7 +99,9 @@ try{
    const beforeReduced=await evaluate("yaw");
    await evaluate("vx=.02;vy=.01;lastInteraction=performance.now()-2000;globeDirty=true");
    await pause(150);
-   check(Math.abs(await evaluate("yaw")-beforeReduced)<.0001&&await evaluate('vx===0&&vy===0'),'reduced-motion disables globe momentum and auto-rotation');
+   const reducedState=await evaluate(`({beforeReduced:${beforeReduced},yaw,vx,vy,down,route,preference:reduced.matches})`);
+   console.log('REDUCED_MOTION_STATE',JSON.stringify(reducedState));
+   check(Math.abs(reducedState.yaw-reducedState.beforeReduced)<.0001&&reducedState.vx===0&&reducedState.vy===0&&reducedState.preference,'reduced-motion disables globe momentum and auto-rotation');
    await send('Emulation.setEmulatedMedia',{features:[]});
    const frameProfile=await evaluate("(()=>{const a=window.__globeFrames.slice(1).map((t,i)=>t-window.__globeFrames[i]).sort((x,y)=>x-y);return {frames:a.length,medianMs:a[Math.floor(a.length*.5)],p95Ms:a[Math.floor(a.length*.95)],maxMs:a[a.length-1]};})()");
    console.log('INTERACTIVE_GLOBE_PROFILE',JSON.stringify(frameProfile));

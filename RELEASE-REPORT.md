@@ -14,9 +14,9 @@ requires the local HEAD and GitHub `refs/heads/main` to match.
 
 ## Verification
 
-- Production build passed: 34 allowlisted files, 408,782 output bytes.
+- Production build passed: 34 allowlisted files, 408,779 output bytes.
 - Four unit/security/output/server tests passed.
-- Thirty-two isolated production browser checks passed, including native pointer
+- Forty-one isolated production browser checks passed, including native pointer
   dragging and hover, all eight folder destinations, 360-sample globe rotations,
   no clipping/overlap at 1440/768/390/320 CSS pixels, font loading and CSP.
 - No unexpected JavaScript exceptions. Sampled production requestAnimationFrame
@@ -67,3 +67,13 @@ needed. For future Git changes use reviewed revert commits; do not force-push,
 rewrite initial history or reset user content. Retain deployment protection until
 all critical live checks pass. Never publish an unverified build to work around
 Vercel phone verification.
+
+## Verified follow-up
+
+Initial commit: b2ed848b9eae4a6577a3867d978a68235f7430cc.
+A concurrent reduced-motion correction and test-harness refinements were reviewed
+and verified after the initial push: 41 production browser checks, four local
+tests, and current source/output hash checks passed. Reduced motion now clears
+retained globe velocity. This correction is delivered as a normal follow-up
+commit without rewriting the initial release. Generated browser screenshots were
+removed after verification; sanitized JSON evidence remains ignored locally.
