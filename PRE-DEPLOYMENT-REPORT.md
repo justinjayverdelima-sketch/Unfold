@@ -1,63 +1,114 @@
 # UNFOLD pre-deployment report
 
-## Current critical-blocker checkpoint — December 12, 2026
+## Current readiness reassessment — December 12, 2026, 10:23 Asia/Manila
 
-**NOT READY FOR NETLIFY DEPLOYMENT.** This checkpoint supersedes older statements
-below about missing MCP authentication and unapplied image/CAPTCHA remediation.
+**Do not activate Netlify yet; keep `UNFOLD_HOSTING_APPROVED` unset.** This
+assessment supersedes the older pending lists below. It reuses the recorded
+evidence rather than repeating successful audits or live tests.
 
-- Scoped `supabase-unfold`: `SELECT 1` returned 1; API URL confirmed exactly
-  `https://wyymhlrjmugyvgbxqbkd.supabase.co` before any remote changes.
-- Applied migration `20261211173928_contact_token_single_use`. A private RLS table
-  stores SHA-256 token digests only. A unique key atomically claims a successfully
-  verified CAPTCHA before message insertion. The RPC is service-only, rejects stale
-  challenges, and retains a claim if insertion fails. No raw tokens are stored.
-- Deployed `contact` version 5: existing rate limits, origin/hostname/action checks
-  retained; added atomic claim, bounded verification timeout and token length check.
-- Deployed `admin-media` version 5: pinned `@imagemagick/magick-wasm@0.0.47`
-  fully decodes bounded WebP input, strips metadata and re-encodes pixels before
-  Storage. Existing Auth/admin, draft-parent, private Storage and size checks remain.
-  The already-present package/lockfile changes were preserved; no client bundle changed.
-- Eight focused unit tests pass, including corrupt frames accepted by the old
-  structural check, maximum 2400x2400 canvas, concurrent/sequential verification
-  replay, backend failures and retained claims. Real local PostgreSQL contention:
-  one winner among eight simultaneous claims; client privileges and expiry denied.
-- Hosted rolled-back SQL assertions passed: first claim true, replay/expiry false;
-  RLS enabled and anon/authenticated RPC/table access denied. All six retrieved
-  deployed source instances match local files after newline normalization.
-- Four focused hosted HTTP checks passed: both functions boot (including WASM),
-  existing exact-origin preflight works, unauthenticated media mutation is denied,
-  and empty/overlong contact tokens are rejected. This does not prove authenticated
-  hosted pixel decoding or valid Cloudflare token acceptance/replay.
-- Security check coverage complete: no critical issues; only the previously
-  accepted Free-plan leaked-password warning remains at warning severity.
-- Two Netlify configuration/build-gate tests pass. Hosting approval remains unset;
-  no Netlify site activation, commit, push, credential change or content edit occurred.
+### Essential controls with passing evidence
 
-**Remaining critical live gates:** authenticated malformed/oversize upload plus
-valid-image success; real valid-CAPTCHA sequential/concurrent replay; disposable
-non-admin login; valid-CAPTCHA bad-password/throttle checks; real timed expiry,
-refresh rotation/reuse, captured-token replay and eight-hour session enforcement.
-Prior successful normal administrator login, authenticated uploads, publishing,
-contact delivery and inbox handling are accepted evidence and should not be repeated.
-Browser connector inventory returned “browser access host is unavailable”; no
-interactive session was accessed. These gates need browser access and suitable
-test sessions. Historical successful admin login, publication, portrait changes,
-contact/inbox and logout evidence is retained without repetition. Hosted reorder
-and actual production HTTPS/Auth/CORS/Turnstile/header checks also remain pending.
+- The public build remains allowlisted to 34 files, the default Netlify approval
+  gate is tested, and local production path/header checks passed. No site has been
+  created, activated or deployed.
+- Hosted RLS, published-only reads, private Storage, administrator allowlisting,
+  anonymous HTTP denials and synthetic session-denial assertions passed. Existing
+  real administrator CMS/login/logout and data cleanup evidence is retained in
+  [supabase/VERIFICATION.md](supabase/VERIFICATION.md).
+- The latest hosted administrator image matrix passed: valid WebP upload succeeded;
+  corrupt, truncated, oversize, PNG, JPEG and wrong-MIME uploads were rejected;
+  anonymous mutation was denied. See `.checks/live-security-summary.json`.
+- The latest contact run passed the valid baseline, sequential and concurrent
+  consumed-token replays, exact inbox counts, and a fresh valid control. The local
+  eight-way claim race and hosted rolled-back claim/privilege checks also passed.
+- Refresh rotation passed. The hosted Auth log window correlated with the
+  grandparent replay contains one `refresh_token_already_used` and zero
+  `refresh_token_not_found` events. The test interval was over the configured
+  10-second reuse interval. This confirms the reuse rejection. The overall
+  `refresh-replay` remains **PENDING** because the current-token and protected
+  access-token follow-up statuses were not persisted; do not claim full session
+  revocation was verified. The app's live-session authorization checks and hosted
+  synthetic session-denial assertions remain in place.
+- The accepted Free-plan leaked-password-protection warning is the only current
+  Security Advisor warning; private-table informational notices are intentional.
+  Registration/anonymous sign-in settings and password policy were user-confirmed.
+- The temporary browser harness, generator, and local server route were removed;
+  the old `5501` server process was stopped. Sanitized events and the evidence
+  reporter remain. No completed security test was repeated.
+- Manual hosted cleanup is complete: two disposable draft projects, two related
+  media rows, two Storage objects, and three synthetic contact messages were
+  removed. Follow-up marker queries returned zero across projects, memories,
+  media, contact messages, Auth users, and Storage objects. No matching temporary
+  Auth account existed; three unrelated bucket objects were preserved. The
+  harness `cleanup` result remains PENDING/not-run and is not being reported as a
+  test pass.
+- The owner-supplied intended host is `unfold-justin.netlify.app`. DNS resolves
+  to Netlify, but HTTPS currently returns 404, so assignment to an active Netlify
+  site is not confirmed. Exact Supabase and Turnstile values are documented in
+  [NETLIFY-SETUP.md](NETLIFY-SETUP.md), but no remote settings were changed.
+- Final local verification passed: the production build emitted 34 allowlisted
+  files (408,779 bytes), the source/production server boundary test passed 2/2,
+  and the sanitized release scan found zero credential-pattern matches across
+  155 current text files. A separate reachable-history scan found zero matches
+  across 5 commits/131 Git blobs. No deployment was performed.
 
-Evidence: `.checks/critical-blockers-summary.json`, `.checks/contact-claims-db.json`,
-`.checks/security-blockers-http.json`; reproducible focused tests are
+### Essential before public activation
+
+1. Confirm Netlify assigns `unfold-justin.netlify.app` and serves it over HTTPS;
+   DNS resolves to Netlify, but it currently returns 404. Then configure only the
+   exact Supabase Auth Site URL/redirect, Edge `ALLOWED_ORIGINS`, and Turnstile
+   hostname values in [NETLIFY-SETUP.md](NETLIFY-SETUP.md). Do not use a preview
+   origin or wildcard. These settings have not been applied.
+2. Keep Deploy Previews and branch deploys disabled. Before any deployment, obtain
+   explicit approval for a limited verification deployment; the generated Netlify
+   URL is public even if it is not announced.
+3. On that approved deployment, verify TLS, security headers, cache policy, admin
+   routes, internal-path 404s, CORS and exact redirects on the real host. This
+   cannot be tested before a hostname/site exists.
+4. Manual cleanup of the positively identified harness artifacts is complete and
+   verified as described above. The harness `cleanup` result remains
+   PENDING/not-run; do not relabel it as a pass.
+
+### Defense-in-depth checks not required as release blockers
+
+- A separate real disposable non-admin login; synthetic non-admin RLS checks and
+  published/private boundaries already passed, while public registration is off.
+- Valid-CAPTCHA wrong-password and empirical Auth sign-in throttling tests; the
+  Auth settings were user-confirmed, CAPTCHA enforcement was exercised, and the
+  configured service rate limits remain enabled.
+- Waiting for real JWT expiry or the eight-hour session cap, replaying captured
+  logout tokens, and completing the unpersisted post-reuse session assertions.
+  The relevant Auth configuration and server-side session checks were verified;
+  do not relabel these timed checks as passes.
+- A fresh-token contact race beyond the consumed-token concurrency test and
+  database atomic-claim contention evidence; hosted reorder and real-device FPS
+  checks are functional/performance follow-ups, not security prerequisites.
+
+For a personal college portfolio with a single allowlisted administrator, the
+existing published-only data model, private media, server-side admin checks,
+CAPTCHA/rate limits and tested upload validation are proportionate controls.
+The remaining unverified checks are useful hardening evidence, not a reason to
+add enterprise-scale release gates. **Do not activate hosting yet:** the
+intended hostname's Netlify assignment and exact remote origin settings are
+unconfirmed, and the user has not explicitly approved deployment. Cleanup is
+complete. Once hostname assignment and settings are confirmed, a limited first
+deployment for the essential host smoke check is justified with explicit
+approval; do not treat optional defense-in-depth tests as prerequisites. Promote
+it as the public portfolio only after that smoke check passes. This is not
+evidence of an active critical vulnerability. No hosting was enabled.
+
+Evidence: `.checks/live-security-summary.json`,
+`.checks/critical-blockers-summary.json`, `.checks/contact-claims-db.json`,
+`.checks/security-blockers-http.json`, and
+`.checks/resumed-hosted-security.json`. Reproducible focused tests remain
 `tests/contact-replay.test.mjs`, `tests/decode-webp.test.mjs`,
 `tests/contact-claims-db.mjs`, and `tests/security-blockers-http.mjs`.
-Concise manual procedure: [LIVE-SECURITY-VERIFICATION.md](LIVE-SECURITY-VERIFICATION.md).
-The earlier broad RLS, UI, publication, preview, dependency and performance
-verification results were reused. Only the named project was accessed.
-
-For a functional rollback, restore the previous reviewed Edge entrypoints first;
+See [LIVE-SECURITY-VERIFICATION.md](LIVE-SECURITY-VERIFICATION.md) for the
+procedure. For a functional rollback, restore reviewed Edge entrypoints first;
 the additive claim migration can remain inert. Do not delete user content or
-disable existing authorization. Reopening hosting requires the remaining gates.
+disable existing authorization.
 
-## Initial private GitHub release - December 12, 2026
+## Initial private GitHub release - historical snapshot, December 12, 2026
 
 The owner authorized a private source release to
 https://github.com/justinjayverdelima-sketch/Unfold on main. GitHub CLI verified
@@ -70,22 +121,24 @@ were removed, with no untested decoder dependency retained. Generated test/brows
 artifacts, caches, preview copies and editor state are ignored rather than shipped.
 Graphify refreshed using the approved Python module (288 nodes, 448 edges).
 
-This source release does not resolve the documented image-decoding, CAPTCHA replay,
-interactive authentication and session replay gates. No Vercel deployment is
-attempted: phone verification is blocked. No remote Supabase change was applied;
-the latest scoped MCP call requires authentication. Prior successful hosted audit
-evidence remains historical. Existing content and all other projects are untouched.
+At that time, this source release did not resolve the documented image-decoding,
+CAPTCHA replay, interactive authentication and session replay gates. No Vercel
+deployment was attempted because phone verification was blocked. The scoped MCP
+authentication and several listed test gates were resolved later; see the current
+readiness assessment at the top of this report. Existing content and all other
+projects were untouched.
 
 
-Updated: December 12, 2026 (Asia/Manila). Authorized project only:
+Historical checkpoint: December 12, 2026 (Asia/Manila). Authorized project only:
 `wyymhlrjmugyvgbxqbkd`.
 
-**Decision: NOT READY FOR DEPLOYMENT.** Local release preparation is implemented,
-but the live security gates below are unresolved. Nothing was committed, pushed,
+**Decision at that checkpoint: NOT READY FOR DEPLOYMENT.** Local release preparation
+was implemented, but the live security gates listed below were then unresolved.
+The current decision is at the top of this report. Nothing was committed, pushed,
 released, upgraded, or deployed. No remote migration or Edge Function was changed.
 No MEMOIR or STILL resources were accessed. Existing user content was not edited.
 
-## Resumed audit checkpoint — December 12, 2026
+## Historical resumed audit checkpoint — December 12, 2026
 
 The scoped MCP authentication blocker is resolved. Fresh identity returned exactly
 `https://wyymhlrjmugyvgbxqbkd.supabase.co`; `SELECT 1` returned 1. All remote work
@@ -125,8 +178,10 @@ were left untouched. SQL parser support is still unavailable; SQL was reviewed
 and the new assertions executed directly. No semantic extraction or external LLM
 API was used.
 
-**Decision remains NOT READY FOR DEPLOYMENT.** Authentication recovery closes the
-management-inspection gate, not the following unresolved gates:
+**Historical decision at this checkpoint: NOT READY FOR DEPLOYMENT.**
+Authentication recovery closed the management-inspection gate, not the following
+gates that were unresolved at that time. The current status above supersedes this
+list:
 
 - The deployed upload validator still checks WebP structure without fully decoding
   pixels. Trusted decode/re-encode and authenticated malformed/oversize upload
@@ -147,13 +202,14 @@ management-inspection gate, not the following unresolved gates:
 No commit, push, deployment, paid upgrade, credential rotation, or new waiver.
 Any upload/CAPTCHA remote remediation must be reviewed and approved before application.
 
-## Baseline and structure
+## Historical baseline and structure — before the current Git repository
 
-The workspace was already separated into `chapters-globe/`, `tools/`, `tests/`,
-`supabase/`, generated graphs, and local test/preview artifacts. There is **no Git
-repository** here: `git status` reports not a repository. History, staging,
-tracked-file cleanup, and prior credential exposure therefore cannot be verified.
-Do not infer a clean history or initialize/rewrite history as part of this review.
+This earlier baseline predates the current Git repository. The workspace was
+separated into `chapters-globe/`, `tools/`, `tests/`, `supabase/`, generated graphs,
+and local test/preview artifacts. At that time, `git status` reported no repository,
+so history, staging, tracked-file cleanup, and prior credential exposure could not
+be verified. The current report above records the later repository and history
+scan; do not infer anything beyond those bounded checks.
 
 Before cleanup the website root contained 44 files, 427,558 bytes (161,562 bytes
 when files are individually gzipped). Its README and provider helper files could
@@ -386,8 +442,10 @@ checks with no runtime exceptions. The source/output allowlist and hash check al
 passed. Website source and backend policies were unchanged in this final pass.
 Prior build, unit/security and hosted audit evidence is reused. Graphify refreshed
 with no topology change. These test changes are included in a normal follow-up
-commit on main; the original initial-release commit remains intact. Public
-hosting and all previously documented live security gates remain pending.
+commit on main; the original initial-release commit remains intact. At that
+checkpoint public hosting and the then-listed live checks remained pending; the
+current hosted evidence and remaining host-specific requirements are summarized
+at the top of this report.
 ## Netlify configuration preparation - December 12, 2026
 
 Netlify replaces Vercel as the intended hosting provider; no hosted site was
@@ -399,15 +457,21 @@ redirect rules; no SPA catch-all exposes private paths. Internal files remain
 outside dist. vercel.json is retained as historical configuration.
 
 Netlify builds fail closed unless UNFOLD_HOSTING_APPROVED=true is explicitly set;
-leave it unset until the critical security gates pass and hosting is approved.
+leave it unset until the user explicitly approves a limited verification deploy.
 NETLIFY-SETUP.md contains exact Free-plan dashboard settings, activation cautions,
 Supabase/Turnstile hostname preparation, eventual hosted checks and rollback.
-No real production hostname is known or guessed. No remote backend setting changed.
+The owner supplied `unfold-justin.netlify.app` as the intended host. DNS resolves
+to Netlify, but HTTPS currently returns 404, so site assignment is unconfirmed.
+No remote Netlify, Supabase or Cloudflare setting changed.
 
 The production build remains 34 files / 408,779 bytes. Seven local tests passed,
 including both source and production-server private-path denial; Netlify config
 and default hosting gate assertions passed. TOML parsed with Python's standard
 library. Previous 41 browser checks are reused because website source and output
 hashes are unchanged. Actual Netlify CDN headers/Pretty URLs/private-path behavior
-remain pending until approved hosted verification. Image decoding, valid CAPTCHA
-replay and interactive authentication/session gates remain unresolved.
+remain pending until an approved hosted verification deployment. The later hosted
+upload matrix and contact replay/control tests passed; the grandparent refresh-
+token reuse rejection is supported by hosted Auth error-code evidence. The overall
+refresh-replay verdict remains PENDING for unpersisted session-denial assertions.
+Other timed/authentication checks are defense-in-depth, not release blockers for
+this single-admin portfolio. See the current readiness section above.

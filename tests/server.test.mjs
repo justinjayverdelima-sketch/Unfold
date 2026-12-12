@@ -15,6 +15,7 @@ for(const production of [false,true])test(`${production?'production dist':'sourc
   assert.equal((await fetch(base+'/admin/login/')).status,200);
   for(const file of ['/.env','/.git/config','/supabase/SETUP.md','/node_modules/package.json','/.checks/cms-ui-results.json','/%2e%2e%5csupabase/config.jsonc','/README.md','/_headers','/_redirects','/assets/vendor/supabase.js.map'])assert.equal((await fetch(base+file)).status,404,file);
   for(const file of ['/netlify.toml','/vercel.json','/NETLIFY-SETUP.md','/PRE-DEPLOYMENT-REPORT.md','/tests/security.test.mjs','/tools/build.mjs'])assert.equal((await fetch(base+file)).status,404,file);
+  for(const file of ['/__security-test/','/__security-test/model.js','/.local-security-harness/index.html'])assert.equal((await fetch(base+file)).status,404,file);
   const config=await fetch(base+'/config.js');assert.equal(config.status,200);assert.equal(config.headers.get('x-content-type-options'),'nosniff');
   assert.equal(config.headers.get('cache-control'),'no-store');
   assert.match(config.headers.get('content-security-policy'),/frame-ancestors 'none'/);
